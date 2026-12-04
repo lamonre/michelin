@@ -1,0 +1,255 @@
+:root {
+  --fons: #fdfdfd;          /* #fdfdfd o bé #CB0028 */
+  --text: #3e3e3e;
+  --text-suau: #6B6964;
+  --linia: #D9D6CF;
+  --dona: #CB0028;          /* #CB0028 o bé #fdfdfd */
+  --home: #B8B8B8;
+  --serif: "Bodoni Moda", Georgia, serif;           
+  --sans: "Open sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fons);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Capçalera */
+.capcalera {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10vh 24px 0;                /* 10vh espai blanc part sup, pq no xoqui amb la part sup pantalla */
+}
+.avantitol {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-suau);
+  margin: 0 0 20px;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 76px);       /* 40px és el mín i 76px el màx --> "fes el títol del 6% de l'amplada finestra, xò mai - de 40 px ni + de 76" */
+                                            /* x canviar mida títol: tocar vw. Fer proves amb inspeccionar */
+  line-height: 1.02;
+  margin: 0 0 36px;
+}
+/* subtítol*/
+.entradeta { 
+  font-family: var(--sans);
+  font-size: clamp(24px, 2.4vw, 30px);     /* clamp: sempre funciona --> 1r núm: mida mòbil, 2n núm: transició entre pantalles dif  i 3r núm: mida ordinador*/
+  color: var(--text-suau);
+  margin: 0;
+}
+
+/* text introductori centrat */
+.intro {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-top: 20px;     /* espai entre el subtítol i el text inicial */
+  padding-bottom: 18px;  /* espai entre el text inicial i la llegenda */
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+
+/* Scrollytelling: text a l'esquerra, gràfic fix a la dreta, xò tot centrat */
+#relat {
+  display: grid;
+  grid-template-columns: 1fr min(600px, 50vw) 1fr;
+  position: relative;
+}
+.grafic {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+#camp { display: block; width: 100%; flex: 1; min-height: 0; }
+.passos { grid-column: 3; grid-row: 1; padding: 0 24px 0 32px; }      /* 32px és la separació entre el gràfic i el text */
+.pas {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.targeta {
+  max-width: 380px;
+  opacity: 0.25;
+  transition: opacity 0.4s;
+}
+.pas.actiu .targeta { opacity: 1; }
+.targeta p { margin: 0 0 14px; }
+.targeta strong { font-weight: 500; }
+.dona { color: var(--dona); }
+.home { color: var(--home); }
+.noms { font-family: var(--serif); font-size: 20px; line-height: 1.5; color: var(--dona); }
+#llegenda { max-width: 760px; margin: 0 auto; padding: 0 24px 60px; }
+#llegenda svg { display: block; margin: 0 auto; }
+
+/* Gràfic */
+.eix text { font-size: 13px; fill: var(--text-suau); font-family: var(--sans); }
+.eix line { stroke: var(--linia); stroke-width: 1; }
+.llegenda-text { font-size: 14px; fill: var(--text-suau); font-family: var(--sans); }
+
+/* Estats de l'scrollytelling */
+.glif { opacity: 0; transition: opacity 0.5s; cursor: default; }
+#camp:not(.estat-0) .glif { opacity: 1; }
+.cos { transition: opacity 0.4s; }
+
+#camp.estat-2 .glif:not(.amb-dones) .cos,
+#camp.estat-4 .glif:not(.amb-dones) .cos { opacity: 0.12; }
+#camp.estat-3 .glif:not(.recent) .cos { opacity: 0.12; }
+
+.anotacio-buit { opacity: 0; transition: opacity 0.4s; }
+#camp.estat-3 .anotacio-buit { opacity: 1; }
+.anotacio-buit line { stroke: var(--text); stroke-width: 0.8; }
+.anotacio-buit text { font-size: 13px; fill: var(--text); font-family: var(--sans); }
+
+/* Tooltip */
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #fff;
+  border: 1px solid var(--linia);
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 240px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+#tooltip strong { font-weight: 500; }
+#tooltip .suau { color: var(--text-suau); }
+
+/* Peu */
+.peu {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 10vh;
+  font-size: 14px;
+  color: var(--text-suau);
+}
+.peu strong { font-weight: 500; color: var(--text); }
+
+/* Aparició suau (la classe .amagat la posa i la treu apareix.js) */
+[data-apareix] { transition: opacity 2s ease-out, transform 2s ease-out; }
+[data-apareix].amagat { opacity: 0; transform: translateY(12px); }
+@media (prefers-reduced-motion: reduce) {
+  [data-apareix] { transition: none; }
+  [data-apareix].amagat { opacity: 1; transform: none; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   L'altra cuina: títol i gràfics fixos a dalt, text a sota de cada gràfic
+   ───────────────────────────────────────────────────────────── */
+#cuina { padding-top: 2px; }
+
+/* La part fixa: el títol de la secció i els gràfics queden a la vista junts */
+.cuina-fix {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--fons);
+  padding-bottom: 8px;
+}
+.cuina-intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 24px 16px;
+  font-size: clamp(24px, 2.4vw, 30px);
+}
+.cuina-intro p { margin: 0; }
+
+/* Els tres gràfics, en tres columnes. Cada gràfic té tres files (títol, dibuix i text)
+   que comparteix amb els altres gràcies a subgrid: així els dibuixos queden alineats
+   encara que un títol ocupi més línies que els altres. */
+.cuina-grafics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  column-gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+.pendent {
+  margin: 0;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;            /* en desaparèixer */
+}
+.pendent.visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;    /* en aparèixer: més lenta i suau */
+}
+.pendent figcaption { align-self: end; margin-bottom: 16px; }   /* títols alineats per baix */
+.pendent .titol { display: block; font-size: 24px; font-weight: 300; line-height: 1.3; }
+.pendent .unitat { display: block; font-size: 14px; color: var(--text-suau); }
+.pendent svg { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: visible; }
+.pendent .nota { margin: 16px 0 0; font-size: 16px; line-height: 1.5; }
+
+/* Marques invisibles de l'scroll: la seva alçada és el recorregut de cada pas */
+  /* Quant scroll hi ha entre un gràfic i el següent */
+.cuina-passos { margin-top: -50vh; }   /* les marques comencen abans: el 1r gràfic surt poc dps del títol */
+.pas-cuina { height: 45vh; }
+.pas-cuina:last-child { height: 60vh; }
+
+/* Les sèries: el color surt de les variables de :root */
+.serie line { stroke-width: 2.5; }
+.serie text { font-size: 14px; font-family: var(--sans); }
+.serie .valor { font-weight: 500; }
+.serie-dones line, .serie-dones circle { stroke: var(--dona); fill: var(--dona); }
+.serie-dones text { fill: var(--dona); }
+.serie-homes line, .serie-homes circle { stroke: var(--home); fill: var(--home); }
+.serie-homes text { fill: var(--text-suau); }
+.eix .guia, .eix .zero { stroke: var(--linia); stroke-width: 1; }
+
+
+
+/* estrelles- pantalles mitjanes: gràfic a l'esquerra, text a la dreta, sense columna buida */
+@media (max-width: 1100px) {
+  #relat { grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); }
+  .grafic { grid-column: 1; }
+  .passos { grid-column: 2; }
+}
+
+
+/* estrelles i cuina - mòbil */
+@media (max-width: 860px) {
+  /* camp de flors: gràfic fix a dalt, text per sobre */
+  #relat { display: block; }
+  .grafic { height: 62vh; z-index: 0; }
+  .passos { position: relative; z-index: 1; padding: 0 16px; margin-top: -62vh; }
+  .pas { align-items: flex-end; padding-bottom: 10vh; }
+  .targeta { background: rgba(253, 253, 253, 0.94); padding: 16px 18px; max-width: none; }
+
+  /* l'altra cuina: una sola columna; els tres gràfics al mateix lloc, i només es veu el del pas actiu */
+  .cuina-grafics,
+  .cuina-passos { grid-template-columns: minmax(0, 1fr); padding: 0 16px; }
+  .cuina-grafics { padding-top: 16px; }
+  .pendent { grid-area: 1 / 1 / span 3; }
+  /* el gràfic que marxa s'esvaeix de pressa (0,3 s)… */
+  .pendent.visible { opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease; }
+  /* …i el que arriba espera que l'altre hagi marxat (retard de 0,3 s) abans d'aparèixer */
+  .pendent.actiu { opacity: 1; transition: opacity 1.2s ease-out 0.3s, transform 1.2s ease-out 0.3s; }
+  .pas-cuina[data-pas] { grid-column: 1; }
+}

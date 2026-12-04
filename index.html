@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qui es posa la jaqueta · Estrelles Michelin a Catalunya</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;1,6..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <header class="capcalera">
+    <p class="avantitol">Estrelles Michelin a Catalunya 2000–2026</p>
+    <h1>Qui es posa la jaqueta blanca?</h1>
+    <p class="entradeta">Ells, a les cuines amb estrelles. Elles, a les domèstiques</p>
+  </header>
+
+
+  <div class="intro">
+    <p>Nervis, molts nervis. Alguns s’hi juguen el negoci, d’altres, la supervivència com a cuiners, els estalvis, el criteri, la creativitat, el reconeixement, el prestigi. Un cop a l’any, i per països, l’alta cuina mundial se sotmet al veredicte dels inspectors de la Guia Michelin, i aquesta setmana li ha tocat a Espanya i Portugal.</p>
+    <p>Des de l’any 2000, a Catalunya han rebut alguna estrella 87 restaurants diferents. Un reconeixement a nom de 93 cuiners: el 92% homes i el 8% dones. I des de 2010 la guia anuncia els estrellats (els nous i els que les mantenen) amb una gala en què els afortunats pugen a l’escenari i es posen la jaqueta blanca professional més desitjada.</p>
+    <p>Aquesta crònica visual mostra quina ha estat la presència femenina a l’univers català de les estrelles Michelin (cada fila mostra les noves estrelles que s’han anunciat a cada edició de la guia) i la compara amb la realitat de les llars, gràcies a l’Enquesta d’usos del temps (2011 i 2024). Fes scroll per veure tot el contingut.</p>
+    <br>
+  </div>
+
+  <div id="llegenda" aria-hidden="true"></div>
+
+<!-- scrollytelling -->
+  <section id="relat">
+    <div class="grafic">
+      <svg id="camp" role="img" aria-label="Camp d'estrelles: cada estrella és un restaurant que guanya estrelles Michelin, acolorit segons el sexe de qui puja a l'escenari."></svg>
+      <div id="tooltip" hidden></div>
+    </div>
+
+    <div class="passos">
+
+      <div class="pas" data-pas="1">
+        <div class="targeta">
+          <p>Entre 2000 i 2027, la Guia Michelin ha premiat <strong>87 restaurants</strong> diferents d’arreu de Catalunya en <strong>110 ocasions</strong>.</p>
+        </div>
+      </div>
+
+      <div class="pas" data-pas="2">
+        <div class="targeta">
+          <p>La guia ha distingit 93 professionals: <strong class="dona">7 dones</strong>, el 8% del total.</p>
+        </div>
+      </div>
+
+      <div class="pas" data-pas="3">
+        <div class="targeta">
+          <p>Des de fa més d’una dècada <strong class="dona">cap cuinera</strong> no ha rebut una estrella nova. </p>
+        </div>
+      </div>
+
+      <div class="pas" data-pas="4">
+        <div class="targeta">
+          <p>Durant aquests 28 anys, les deu vegades que una dona ha rebut una estrella corresponen a set cuineres: <strong class="dona">Isabel Juncà, Carme Ruscalleda, Mey Hofmann, Fina Puigdevall, Montse Estruch, Zaraida Cotonat</strong> i <strong class="dona">Kyoko Ii</strong></strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- l'altra cuina: 3 gràfics de pendent amb scrollytelling -->
+  <section id="cuina">
+
+    <!-- la part fixa: el títol de la secció i els tres gràfics, cadascun amb el seu text -->
+    <div class="cuina-fix">
+      <div class="cuina-intro">
+        <p>Mentrestant, a les cuines de casa…</p>
+      </div>
+
+      <!-- els tres gràfics: es dibuixen des de cuina.js -->
+      <div class="cuina-grafics">
+        <figure class="pendent" data-mesura="participacio">
+          <svg></svg>
+          <p class="nota">Cuinar, preparar els àpats de cada dia a les llars catalanes, continua sent cosa de dones. Tot i que més de la meitat dels homes també se n’ocupa, el pes recau sobre elles. Amb tot, en comparar la situació de 2011 amb la de 2024 s’observa que cada cop cuinen més homes.</p>
+        </figure>
+        <figure class="pendent" data-mesura="distribucio">
+          <svg></svg>
+          <p class="nota">Entre el conjunt de la població, tant qui cuina com qui no, les dones gairé dediquen el doble de temps a cuinar que els homes.</p>
+        </figure>
+        <figure class="pendent" data-mesura="durada">
+          <svg></svg>
+          <p class="nota">I a les cases, quan cuinen elles, hi dediquen uns 20 minuts més al dia que ells.</p>
+        </figure>
+      </div>
+    </div>
+
+    <!-- marques invisibles: quan el lector les passa, s'activa cada gràfic -->
+    <div class="cuina-passos" aria-hidden="true">
+      <div class="pas-cuina" data-pas="1"></div>
+      <div class="pas-cuina" data-pas="2"></div>
+      <div class="pas-cuina" data-pas="3"></div>
+    </div>
+
+  </section>
+
+
+  <footer class="peu" data-apareix>
+    <p><strong>Criteri:</strong> una fila per cada vegada que un restaurant guanya una estrella (o en suma una de més) a la guia Michelin. Es comptabilitzen les persones que pugen a l'escenari a recollir-la o, en els anys en què no hi havia gala (i el 2021, virtual), les responsables de la cuina.</p>
+    <p><strong>Fonts:</strong> Guia Michelin, premsa i Idescat.</p>
+    <p><strong>Autoria:</strong> recerca, dades, codi, textos i disseny: laMonre + Claude (una part del codi). Desembre 2026.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <script src="script.js"></script>      <!-- gràfic estrelles -->
+  <script src="cuina.js"></script>       <!-- gràfics cuina domèstica -->
+  <script src="apareix.js"></script>     <!-- aparició suau d'elements -->
+</body>
+</html>
